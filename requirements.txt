@@ -1,0 +1,9 @@
+opencv-python>=4.8
+numpy>=1.24
+scikit-image>=0.21
+matplotlib>=3.7
+pandas>=2.0
+Pillow>=10.0
+streamlit>=1.50
+pytesseract>=0.3.10
+rapidfuzz>=3.0

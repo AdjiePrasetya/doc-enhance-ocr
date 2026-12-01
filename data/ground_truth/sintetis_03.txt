@@ -1,0 +1,10 @@
+Struk Belanja Toko Sumber Rejeki
+Tanggal: 01-12-2026 Kasir: Rina
+Beras premium 5 kg Rp 72.500
+Minyak goreng 2 liter Rp 36.000
+Gula pasir 1 kg Rp 17.500
+Telur ayam 1 kg Rp 29.000
+Total belanja Rp 155.000
+Tunai Rp 200.000
+Kembalian Rp 45.000
+Terima kasih atas kunjungan Anda

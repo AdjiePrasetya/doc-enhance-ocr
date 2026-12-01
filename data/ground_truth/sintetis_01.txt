@@ -1,0 +1,7 @@
+Pengolahan citra digital adalah bidang ilmu yang mempelajari cara
+memperbaiki dan menganalisis gambar menggunakan komputer. Salah
+satu penerapannya adalah pengenalan karakter optik atau OCR, yaitu
+proses mengubah tulisan pada gambar menjadi teks yang dapat diedit.
+Kualitas foto dokumen sangat memengaruhi hasil OCR. Bayangan,
+pencahayaan yang tidak merata, dan noise dapat membuat huruf sulit
+dikenali oleh mesin.
