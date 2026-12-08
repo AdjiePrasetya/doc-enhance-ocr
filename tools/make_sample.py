@@ -2,13 +2,21 @@
 Buat citra dokumen SINTETIS yang sengaja dirusak (bayangan, kontras rendah,
 noise, buram, miring) beserta ground truth-nya.
 
-Gunanya untuk menguji program sebelum data asli siap, dan sebagai
-"eksperimen terkontrol" di laporan (karena teks aslinya diketahui pasti).
-Data utama proyek tetap foto dokumen asli dari HP.
+Citra sintetis berperan sebagai eksperimen terkontrol: teks aslinya diketahui
+pasti, dan citra bersihnya tersedia sebagai referensi tingkat piksel.
 
-Jalankan:  python tools/make_sample.py
+Keluaran:
+    data/input/sintetis_XX.jpg         citra rusak (input pipeline)
+    data/ground_truth/sintetis_XX.txt  teks asli
+    data/reference/sintetis_XX.png     masker teks bersih (teks hitam, latar putih)
+                                       dengan kemiringan yang sama dengan citra input
+
+Jalankan:
+    python tools/make_sample.py                   # buat semuanya
+    python tools/make_sample.py --reference-only  # hanya masker referensi
 """
 
+import argparse
 from pathlib import Path
 
 import cv2
@@ -16,7 +24,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-IN_DIR, GT_DIR = ROOT / "data" / "input", ROOT / "data" / "ground_truth"
+IN_DIR, GT_DIR, REF_DIR = ROOT / "data" / "input", ROOT / "data" / "ground_truth", ROOT / "data" / "reference"
 
 TEXTS = [
     "Pengolahan citra digital adalah bidang ilmu yang mempelajari cara memperbaiki dan menganalisis "
@@ -104,17 +112,35 @@ def degrade(clean, angle, blur, shade, contrast, noise, quality, rng):
     return buf
 
 
+def reference_mask(clean, angle):
+    """Masker teks bersih: diputar sama seperti citra rusak, tanpa blur/bayangan/noise."""
+    h, w = clean.shape
+    m = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
+    x = cv2.warpAffine(clean, m, (w, h), flags=cv2.INTER_CUBIC, borderValue=240 / 255)
+    mid = (240 + 25) / 2 / 255  # tengah-tengah nilai latar (240) dan teks (25)
+    return np.where(x < mid, 0, 255).astype(np.uint8)
+
+
 def main():
+    ap = argparse.ArgumentParser(description="Buat citra dokumen sintetis")
+    ap.add_argument("--reference-only", action="store_true",
+                    help="hanya tulis masker referensi; citra input dan ground truth tidak disentuh")
+    args = ap.parse_args()
+
     rng = np.random.default_rng(42)
-    IN_DIR.mkdir(parents=True, exist_ok=True)
-    GT_DIR.mkdir(parents=True, exist_ok=True)
+    for d in (IN_DIR, GT_DIR, REF_DIR):
+        d.mkdir(parents=True, exist_ok=True)
     for i, (text, deg) in enumerate(zip(TEXTS, DEGRADATIONS), 1):
         clean, gt = render(text, mono=(i == 3))
-        buf = degrade(clean, *deg, rng)
         name = f"sintetis_{i:02d}"
+        cv2.imencode(".png", reference_mask(clean, deg[0]))[1].tofile(str(REF_DIR / f"{name}.png"))
+        if args.reference_only:
+            print(f"Tersimpan: data/reference/{name}.png")
+            continue
+        buf = degrade(clean, *deg, rng)
         buf.tofile(str(IN_DIR / f"{name}.jpg"))
         (GT_DIR / f"{name}.txt").write_text(gt + "\n", encoding="utf-8")
-        print(f"Tersimpan: data/input/{name}.jpg + data/ground_truth/{name}.txt")
+        print(f"Tersimpan: data/input/{name}.jpg, data/ground_truth/{name}.txt, data/reference/{name}.png")
 
 
 if __name__ == "__main__":

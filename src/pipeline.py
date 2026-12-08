@@ -8,7 +8,12 @@ Tahapan (urutan tetap):
     4. Peningkatan kontras    -> CLAHE, perjelas beda teks dan latar
     5. Penajaman              -> unsharp masking, pertegas tepi huruf yang buram
     6. Binarisasi adaptif     -> Sauvola, ubah ke hitam-putih per daerah lokal
-    7. Koreksi kemiringan     -> luruskan baris teks (projection profile)
+    7. Koreksi kemiringan     -> luruskan baris teks (projection profile, rentang +-90 derajat)
+
+Sebelum tahap 1, citra yang sisi terpanjangnya melebihi `Params.work_max_side`
+diperkecil ke ukuran kerja tersebut. Ukuran kernel dan jendela pada tahap 2-6
+dinyatakan dalam piksel, sehingga foto beresolusi tinggi (mis. 12 MP) perlu
+dibawa ke skala yang sama dengan skala saat parameter disetel.
 
 Setiap tahap bisa dimatikan (untuk uji ablasi), dan semua parameter
 dikumpulkan di kelas `Params` supaya mudah diatur dari GUI maupun skrip.
@@ -50,6 +55,10 @@ OPTIONAL_STEPS = [s for s in STEP_ORDER if s != "grayscale"]
 
 @dataclass
 class Params:
+    # Ukuran citra kerja: sisi terpanjang maksimum (piksel). Citra yang lebih besar
+    # diperkecil dulu; citra yang lebih kecil tidak diperbesar. 0 = tidak diubah.
+    work_max_side: int = 2000
+
     # 2. Koreksi pencahayaan: ukuran kernel closing morfologi (harus lebih besar
     #    dari tebal goresan huruf agar huruf "terhapus" dan tersisa latarnya saja).
     illum_kernel: int = 25
@@ -77,8 +86,11 @@ class Params:
     gaussian_block: int = 31
     gaussian_c: float = 10.0
 
-    # 7. Koreksi kemiringan
-    deskew_max_angle: float = 10.0
+    # 7. Koreksi kemiringan: rentang pencarian sudut (derajat). Rentang 90 mencakup
+    #    foto yang diambil miring maupun foto yang halamannya terputar ke samping.
+    deskew_max_angle: float = 90.0
+    # Untuk sudut di atas batas ini kanvas diperluas agar sudut halaman tidak terpotong.
+    deskew_expand_angle: float = 10.0
 
 
 def params_to_dict(p: Params) -> dict:
@@ -120,6 +132,15 @@ def write_image(path: str | Path, img: np.ndarray) -> None:
 def _odd(n: int) -> int:
     n = max(int(n), 1)
     return n if n % 2 == 1 else n + 1
+
+
+def resize_to_work(img: np.ndarray, max_side: int = 2000) -> tuple[np.ndarray, float]:
+    """Perkecil citra agar sisi terpanjangnya <= max_side. Return (citra, faktor skala)."""
+    longest = max(img.shape[:2])
+    if max_side <= 0 or longest <= max_side:
+        return img, 1.0
+    s = max_side / longest
+    return cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA), s
 
 
 # --------------------------------------------------------------------------- #
@@ -181,10 +202,20 @@ def binarize(gray: np.ndarray, p: Params) -> np.ndarray:
     return np.where(gray > thresh, 255, 0).astype(np.uint8)
 
 
-def _rotate(img: np.ndarray, angle: float, interp=cv2.INTER_CUBIC) -> np.ndarray:
+def _rotate(img: np.ndarray, angle: float, interp=cv2.INTER_CUBIC, expand: bool = False) -> np.ndarray:
+    """Putar citra terhadap titik tengahnya; area kosong diisi putih.
+
+    expand=True memperbesar kanvas sehingga seluruh citra hasil putaran tetap muat.
+    """
     h, w = img.shape[:2]
     m = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
-    return cv2.warpAffine(img, m, (w, h), flags=interp, borderMode=cv2.BORDER_CONSTANT, borderValue=255)
+    out_w, out_h = w, h
+    if expand:
+        cos, sin = abs(m[0, 0]), abs(m[0, 1])
+        out_w, out_h = int(round(h * sin + w * cos)), int(round(h * cos + w * sin))
+        m[0, 2] += out_w / 2 - w / 2
+        m[1, 2] += out_h / 2 - h / 2
+    return cv2.warpAffine(img, m, (out_w, out_h), flags=interp, borderMode=cv2.BORDER_CONSTANT, borderValue=255)
 
 
 def estimate_skew(gray: np.ndarray, max_angle: float = 10.0) -> float:
@@ -213,13 +244,13 @@ def estimate_skew(gray: np.ndarray, max_angle: float = 10.0) -> float:
     return float(round(max(fine, key=score), 2))
 
 
-def deskew(img: np.ndarray, max_angle: float = 10.0) -> tuple[np.ndarray, float]:
+def deskew(img: np.ndarray, max_angle: float = 90.0, expand_angle: float = 10.0) -> tuple[np.ndarray, float]:
     angle = estimate_skew(img, max_angle)
     if abs(angle) < 0.05:
         return img.copy(), 0.0
     is_binary = np.isin(img, (0, 255)).all()
     interp = cv2.INTER_NEAREST if is_binary else cv2.INTER_CUBIC
-    return _rotate(img, angle, interp), angle
+    return _rotate(img, angle, interp, expand=abs(angle) > expand_angle), angle
 
 
 # --------------------------------------------------------------------------- #
@@ -235,7 +266,9 @@ def enhance(img: np.ndarray, params: Params | None = None, steps: list[str] | se
     p = params or Params()
     enabled = set(STEP_ORDER if steps is None else steps) | {"grayscale"}
 
+    img, scale = resize_to_work(img, p.work_max_side)
     res = EnhanceResult(output=img)
+    res.info["scale"] = scale
     res.stages.append(("input", img))
 
     x = to_grayscale(img)
@@ -257,7 +290,7 @@ def enhance(img: np.ndarray, params: Params | None = None, steps: list[str] | se
         x = binarize(x, p)
         res.stages.append(("binarize", x))
     if "deskew" in enabled:
-        x, angle = deskew(x, p.deskew_max_angle)
+        x, angle = deskew(x, p.deskew_max_angle, p.deskew_expand_angle)
         res.info["deskew_angle"] = angle
         res.stages.append(("deskew", x))
 

@@ -27,6 +27,9 @@ try:
 except ImportError:  # rapidfuzz opsional, hanya untuk mempercepat
     _rf_lev = None
 
+# Tesseract portabel di dalam folder proyek (lihat README, bagian Instalasi)
+_PROJECT_TESSERACT = Path(__file__).resolve().parents[1] / ".tesseract" / "tesseract.exe"
+
 # Lokasi umum tesseract.exe di Windows (installer UB Mannheim)
 _WINDOWS_CANDIDATES = [
     r"C:\Program Files\Tesseract-OCR\tesseract.exe",
@@ -43,7 +46,8 @@ def setup_tesseract(cmd: str | None = None) -> tuple[bool, str]:
     if pytesseract is None:
         return False, "Paket 'pytesseract' belum terpasang (pip install pytesseract)."
 
-    candidates = [cmd, os.environ.get("TESSERACT_CMD"), shutil.which("tesseract"), *_WINDOWS_CANDIDATES]
+    candidates = [cmd, os.environ.get("TESSERACT_CMD"), str(_PROJECT_TESSERACT), shutil.which("tesseract"),
+                  *_WINDOWS_CANDIDATES]
     for c in candidates:
         if c and Path(c).exists():
             pytesseract.pytesseract.tesseract_cmd = c
