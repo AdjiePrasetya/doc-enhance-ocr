@@ -1,0 +1,12 @@
+No. Kebutuhan Pemenuhan di plugin
+15 Hasil tidak tercemar kabut yang lolos Saringan scene berkabut berbasis HOT
+dari masking awan (parameter lanjutan; dapat dinonaktifkan)
+3.4. Perancangan Sistem Baru
+3.4.1. Alur Algoritma
+Gambar 3.1 Diagram alir algoritma plugin
+Secara umum, langkah pada Gambar 3.1 adalah sebagai berikut.
+1. Membaca batas wilayah dan parameter, lalu memeriksa keabsahannya,
+termasuk batas luas wilayah.
+2. Menyiapkan wilayah kajian sesuai mode cakupan dan menyusun grid
+pemrosesan UTM 20 m.
+25

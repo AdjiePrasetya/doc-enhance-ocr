@@ -1,0 +1,121 @@
+citra,dataset,varian,label,kelompok,rentang_latar,persen_hitam,f_measure,presisi,recall,psnr
+foto_01,foto,asli,Citra asli (tanpa perbaikan),utama,227.0,46.333822222222224,,,,
+foto_01,foto,lengkap,Pipeline lengkap,utama,0.0,4.418311111111111,,,,
+foto_01,foto,tanpa_illumination,Tanpa koreksi pencahayaan,ablasi,0.0,5.016,,,,
+foto_01,foto,tanpa_denoise,Tanpa reduksi noise,ablasi,0.0,5.931377777777778,,,,
+foto_01,foto,tanpa_clahe,Tanpa CLAHE,ablasi,0.0,3.1620000000000004,,,,
+foto_01,foto,tanpa_sharpen,Tanpa penajaman,ablasi,0.0,4.2316,,,,
+foto_01,foto,tanpa_binarize,Tanpa binarisasi,ablasi,42.0,7.931644444444444,,,,
+foto_01,foto,tanpa_deskew,Tanpa koreksi kemiringan,ablasi,0.0,4.875644444444444,,,,
+foto_01,foto,dasar_otsu,Grayscale + Otsu saja,metode,255.0,46.333822222222224,,,,
+foto_01,foto,noise_median,Reduksi noise: median,metode,0.0,4.5963111111111115,,,,
+foto_01,foto,noise_nlm,Reduksi noise: Non-Local Means,metode,0.0,4.8376,,,,
+foto_01,foto,biner_otsu,Binarisasi: Otsu,metode,0.0,7.509066666666667,,,,
+foto_01,foto,biner_gaussian,Binarisasi: adaptive Gaussian,metode,0.0,9.754177777777779,,,,
+foto_02,foto,asli,Citra asli (tanpa perbaikan),utama,145.0,21.916355555555555,,,,
+foto_02,foto,lengkap,Pipeline lengkap,utama,0.0,6.275822222222223,,,,
+foto_02,foto,tanpa_illumination,Tanpa koreksi pencahayaan,ablasi,0.0,6.038088888888889,,,,
+foto_02,foto,tanpa_denoise,Tanpa reduksi noise,ablasi,0.0,10.337555555555555,,,,
+foto_02,foto,tanpa_clahe,Tanpa CLAHE,ablasi,0.0,3.8865777777777777,,,,
+foto_02,foto,tanpa_sharpen,Tanpa penajaman,ablasi,0.0,5.6604,,,,
+foto_02,foto,tanpa_binarize,Tanpa binarisasi,ablasi,47.0,12.498577777777777,,,,
+foto_02,foto,tanpa_deskew,Tanpa koreksi kemiringan,ablasi,0.0,6.294444444444444,,,,
+foto_02,foto,dasar_otsu,Grayscale + Otsu saja,metode,255.0,21.916355555555555,,,,
+foto_02,foto,noise_median,Reduksi noise: median,metode,0.0,6.723866666666667,,,,
+foto_02,foto,noise_nlm,Reduksi noise: Non-Local Means,metode,0.0,7.941911111111111,,,,
+foto_02,foto,biner_otsu,Binarisasi: Otsu,metode,0.0,12.276311111111111,,,,
+foto_02,foto,biner_gaussian,Binarisasi: adaptive Gaussian,metode,0.0,12.656088888888888,,,,
+foto_03,foto,asli,Citra asli (tanpa perbaikan),utama,176.0,19.423955555555555,,,,
+foto_03,foto,lengkap,Pipeline lengkap,utama,0.0,3.9794287996804476,,,,
+foto_03,foto,tanpa_illumination,Tanpa koreksi pencahayaan,ablasi,0.0,3.867446537414464,,,,
+foto_03,foto,tanpa_denoise,Tanpa reduksi noise,ablasi,0.0,5.934926397161621,,,,
+foto_03,foto,tanpa_clahe,Tanpa CLAHE,ablasi,0.0,2.4040350503541292,,,,
+foto_03,foto,tanpa_sharpen,Tanpa penajaman,ablasi,0.0,3.5108334962069145,,,,
+foto_03,foto,tanpa_binarize,Tanpa binarisasi,ablasi,46.0,11.81589090780928,,,,
+foto_03,foto,tanpa_deskew,Tanpa koreksi kemiringan,ablasi,0.0,6.628844444444444,,,,
+foto_03,foto,dasar_otsu,Grayscale + Otsu saja,metode,255.0,19.423955555555555,,,,
+foto_03,foto,noise_median,Reduksi noise: median,metode,0.0,4.171379320288494,,,,
+foto_03,foto,noise_nlm,Reduksi noise: Non-Local Means,metode,0.0,5.155936768737671,,,,
+foto_03,foto,biner_otsu,Binarisasi: Otsu,metode,0.0,9.1001474940431,,,,
+foto_03,foto,biner_gaussian,Binarisasi: adaptive Gaussian,metode,0.0,7.388185951432701,,,,
+foto_04,foto,asli,Citra asli (tanpa perbaikan),utama,140.0,19.242266666666666,,,,
+foto_04,foto,lengkap,Pipeline lengkap,utama,0.0,2.6482725726846668,,,,
+foto_04,foto,tanpa_illumination,Tanpa koreksi pencahayaan,ablasi,0.0,2.9892994898594005,,,,
+foto_04,foto,tanpa_denoise,Tanpa reduksi noise,ablasi,0.0,3.4391460329310273,,,,
+foto_04,foto,tanpa_clahe,Tanpa CLAHE,ablasi,0.0,2.004919953548173,,,,
+foto_04,foto,tanpa_sharpen,Tanpa penajaman,ablasi,0.0,2.4105180208203727,,,,
+foto_04,foto,tanpa_binarize,Tanpa binarisasi,ablasi,38.0,7.46408888888889,,,,
+foto_04,foto,tanpa_deskew,Tanpa koreksi kemiringan,ablasi,0.0,4.536488888888889,,,,
+foto_04,foto,dasar_otsu,Grayscale + Otsu saja,metode,255.0,19.242266666666666,,,,
+foto_04,foto,noise_median,Reduksi noise: median,metode,0.0,2.8343390983368586,,,,
+foto_04,foto,noise_nlm,Reduksi noise: Non-Local Means,metode,0.0,3.1019555389656173,,,,
+foto_04,foto,biner_otsu,Binarisasi: Otsu,metode,0.0,4.895506568102907,,,,
+foto_04,foto,biner_gaussian,Binarisasi: adaptive Gaussian,metode,0.0,7.531777777777777,,,,
+foto_05,foto,asli,Citra asli (tanpa perbaikan),utama,120.0,22.44248888888889,,,,
+foto_05,foto,lengkap,Pipeline lengkap,utama,0.0,2.5849140227332756,,,,
+foto_05,foto,tanpa_illumination,Tanpa koreksi pencahayaan,ablasi,0.0,2.4550463355220606,,,,
+foto_05,foto,tanpa_denoise,Tanpa reduksi noise,ablasi,0.0,6.359690138879196,,,,
+foto_05,foto,tanpa_clahe,Tanpa CLAHE,ablasi,0.0,1.678097228835938,,,,
+foto_05,foto,tanpa_sharpen,Tanpa penajaman,ablasi,0.0,2.264469281138135,,,,
+foto_05,foto,tanpa_binarize,Tanpa binarisasi,ablasi,45.0,16.636230866014305,,,,
+foto_05,foto,tanpa_deskew,Tanpa koreksi kemiringan,ablasi,0.0,4.105244444444445,,,,
+foto_05,foto,dasar_otsu,Grayscale + Otsu saja,metode,255.0,22.44248888888889,,,,
+foto_05,foto,noise_median,Reduksi noise: median,metode,0.0,3.520606939690809,,,,
+foto_05,foto,noise_nlm,Reduksi noise: Non-Local Means,metode,0.0,3.967466972284027,,,,
+foto_05,foto,biner_otsu,Binarisasi: Otsu,metode,0.0,12.255006200391273,,,,
+foto_05,foto,biner_gaussian,Binarisasi: adaptive Gaussian,metode,0.0,7.4639123455928535,,,,
+foto_06,foto,asli,Citra asli (tanpa perbaikan),utama,133.0,75.10764444444445,,,,
+foto_06,foto,lengkap,Pipeline lengkap,utama,0.0,5.799324505395263,,,,
+foto_06,foto,tanpa_illumination,Tanpa koreksi pencahayaan,ablasi,0.0,2.9858518249952537,,,,
+foto_06,foto,tanpa_denoise,Tanpa reduksi noise,ablasi,0.0,11.297781383890012,,,,
+foto_06,foto,tanpa_clahe,Tanpa CLAHE,ablasi,0.0,1.9960138848855287,,,,
+foto_06,foto,tanpa_sharpen,Tanpa penajaman,ablasi,0.0,4.261570646169758,,,,
+foto_06,foto,tanpa_binarize,Tanpa binarisasi,ablasi,49.0,32.779808843638634,,,,
+foto_06,foto,tanpa_deskew,Tanpa koreksi kemiringan,ablasi,0.0,10.7652,,,,
+foto_06,foto,dasar_otsu,Grayscale + Otsu saja,metode,255.0,75.10764444444445,,,,
+foto_06,foto,noise_median,Reduksi noise: median,metode,0.0,7.584882517244104,,,,
+foto_06,foto,noise_nlm,Reduksi noise: Non-Local Means,metode,0.0,9.294627305443738,,,,
+foto_06,foto,biner_otsu,Binarisasi: Otsu,metode,0.0,31.850241956624934,,,,
+foto_06,foto,biner_gaussian,Binarisasi: adaptive Gaussian,metode,0.0,14.95338966430812,,,,
+sintetis_01,sintetis,referensi,Referensi (teks bersih),utama,,1.9461979166666667,,,,
+sintetis_01,sintetis,asli,Citra asli (tanpa perbaikan),utama,57.0,47.42572916666667,7.881714157315697,4.1025770557911825,99.97323841892579,3.421740731624083
+sintetis_01,sintetis,lengkap,Pipeline lengkap,utama,0.0,2.345052083333333,88.27284864668043,80.76760766719232,97.31581341825675,22.982341955530487
+sintetis_01,sintetis,tanpa_illumination,Tanpa koreksi pencahayaan,ablasi,0.0,2.2609375000000003,88.15708024859485,82.02363674061787,95.2819332566168,23.025708521676044
+sintetis_01,sintetis,tanpa_denoise,Tanpa reduksi noise,ablasi,0.0,12.943072916666667,26.069527134331906,14.99474863887134,99.7216795568282,9.583030862762623
+sintetis_01,sintetis,tanpa_clahe,Tanpa CLAHE,ablasi,0.0,1.7084895833333331,87.81586260956315,93.93255686322337,82.44707897342575,23.513859116223035
+sintetis_01,sintetis,tanpa_sharpen,Tanpa penajaman,ablasi,0.0,2.2102083333333336,88.82567450719935,83.5242269984917,94.84571948510718,23.330824620616863
+sintetis_01,sintetis,tanpa_binarize,Tanpa binarisasi,ablasi,22.0,2.634895833333333,,,,
+sintetis_01,sintetis,tanpa_deskew,Tanpa koreksi kemiringan,ablasi,0.0,2.3449479166666665,88.27284864668043,80.76760766719232,97.31581341825675,22.982341955530487
+sintetis_01,sintetis,dasar_otsu,Grayscale + Otsu saja,metode,255.0,47.42572916666667,7.881714157315697,4.1025770557911825,99.97323841892579,3.421740731624083
+sintetis_01,sintetis,noise_median,Reduksi noise: median,metode,0.0,2.51328125,85.80168357637389,76.10181426559522,98.33542965718415,21.983319402285623
+sintetis_01,sintetis,noise_nlm,Reduksi noise: Non-Local Means,metode,0.0,2.4761979166666666,86.76131280312661,77.44898173640739,98.61910241657077,22.323031495301656
+sintetis_01,sintetis,biner_otsu,Binarisasi: Otsu,metode,0.0,2.6595833333333334,83.93989756809009,72.6713910966681,99.34434126368186,21.30859990644595
+sintetis_01,sintetis,biner_gaussian,Binarisasi: adaptive Gaussian,metode,0.0,13.058854166666666,25.473560605800493,14.61139733106458,99.27476115288891,9.46723430837962
+sintetis_02,sintetis,referensi,Referensi (teks bersih),utama,,1.7150520833333331,,,,
+sintetis_02,sintetis,asli,Citra asli (tanpa perbaikan),utama,66.0,17.283333333333335,18.05361749490774,9.922553037608486,99.9939263263385,8.077535195733548
+sintetis_02,sintetis,lengkap,Pipeline lengkap,utama,0.0,1.8258854166666667,80.80894249154288,78.35201505946779,83.42494457772784,21.6775728067133
+sintetis_02,sintetis,tanpa_illumination,Tanpa koreksi pencahayaan,ablasi,0.0,1.3834374999999999,73.02435826314995,81.78326681225995,65.96009596404386,20.7790737608887
+sintetis_02,sintetis,tanpa_denoise,Tanpa reduksi noise,ablasi,0.0,3.0584895833333334,67.95574105473673,52.91747778247989,94.93455616629718,18.137442868468796
+sintetis_02,sintetis,tanpa_clahe,Tanpa CLAHE,ablasi,0.0,0.11473958333333334,12.038934426229508,95.83144540099683,6.42290989705123,17.932584284393272
+sintetis_02,sintetis,tanpa_sharpen,Tanpa penajaman,ablasi,0.0,1.5805208333333334,77.07648546144121,80.34990609864585,74.059339791673,21.21753555577822
+sintetis_02,sintetis,tanpa_binarize,Tanpa binarisasi,ablasi,24.0,3.3975,,,,
+sintetis_02,sintetis,tanpa_deskew,Tanpa koreksi kemiringan,ablasi,0.0,1.82609375,80.80894249154288,78.35201505946779,83.42494457772784,21.6775728067133
+sintetis_02,sintetis,dasar_otsu,Grayscale + Otsu saja,metode,255.0,17.283333333333335,18.05361749490774,9.922553037608486,99.9939263263385,8.077535195733548
+sintetis_02,sintetis,noise_median,Reduksi noise: median,metode,0.0,2.0581770833333333,83.80168939435764,76.81097082711332,92.19229250812354,22.137811278683234
+sintetis_02,sintetis,noise_nlm,Reduksi noise: Non-Local Means,metode,0.0,1.9384374999999998,85.28749394224465,80.36208332214134,90.85608430259042,22.695373739696166
+sintetis_02,sintetis,biner_otsu,Binarisasi: Otsu,metode,0.0,3.3758333333333335,67.09018741304527,50.58544035296114,99.58091651735552,17.758501678015797
+sintetis_02,sintetis,biner_gaussian,Binarisasi: adaptive Gaussian,metode,0.0,5.839114583333333,43.85596531642644,28.24914645889871,97.99568769170033,13.662107815651165
+sintetis_03,sintetis,referensi,Referensi (teks bersih),utama,,1.1508854166666667,,,,
+sintetis_03,sintetis,asli,Citra asli (tanpa perbaikan),utama,49.0,39.90833333333333,5.603948565144094,2.8827782418041346,99.96379599040594,4.116354901401367
+sintetis_03,sintetis,lengkap,Pipeline lengkap,utama,0.0,1.3058333333333334,72.25020102416522,67.8510393068638,77.25935647372947,21.655660493730533
+sintetis_03,sintetis,tanpa_illumination,Tanpa koreksi pencahayaan,ablasi,0.0,0.7011979166666666,63.06230319388215,83.25291366639448,50.75349594967643,21.6477197117181
+sintetis_03,sintetis,tanpa_denoise,Tanpa reduksi noise,ablasi,0.0,22.627239583333335,8.309896175581548,4.366280501699878,85.84423224872154,6.614999297202589
+sintetis_03,sintetis,tanpa_clahe,Tanpa CLAHE,ablasi,0.0,0.03983775170215848,7.721639656816015,90.82568807339449,4.0322215685387155,19.550031905729497
+sintetis_03,sintetis,tanpa_sharpen,Tanpa penajaman,ablasi,0.0,0.9683854166666667,71.3727610014988,78.07762606171379,65.72837941802054,22.16938026445055
+sintetis_03,sintetis,tanpa_binarize,Tanpa binarisasi,ablasi,20.0,36.25208333333333,,,,
+sintetis_03,sintetis,tanpa_deskew,Tanpa koreksi kemiringan,ablasi,0.0,1.31046875,72.25020102416522,67.8510393068638,77.25935647372947,21.655660493730533
+sintetis_03,sintetis,dasar_otsu,Grayscale + Otsu saja,metode,0.0,39.90833333333333,5.603948565144094,2.8827782418041346,99.96379599040594,4.116354901401367
+sintetis_03,sintetis,noise_median,Reduksi noise: median,metode,0.0,3.1700520833333337,46.55510757483855,31.575890552400622,88.573109471874,16.30697153209115
+sintetis_03,sintetis,noise_nlm,Reduksi noise: Non-Local Means,metode,0.0,7.363020833333334,23.133721179198243,13.37483200113178,85.56817667556682,11.841352794060434
+sintetis_03,sintetis,biner_otsu,Binarisasi: Otsu,metode,0.0,36.25208333333333,6.121549205077599,3.157823746168769,99.59270489206679,4.540058201430916
+sintetis_03,sintetis,biner_gaussian,Binarisasi: adaptive Gaussian,metode,0.0,22.923229166666665,8.854716509159978,4.644940606588987,94.51509254649952,6.498772148331213

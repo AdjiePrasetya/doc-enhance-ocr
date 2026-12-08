@@ -25,9 +25,8 @@ ENV/
 *.key
 .streamlit/secrets.toml
 
-# Generated outputs & evaluation artifacts (dibuat otomatis oleh evaluate.py)
-output/
-results/
+# Tesseract portabel (dipasang lokal, lihat README)
+.tesseract/
 
 # Local assignment document & Office temp files
 Tugas akhir  Project.docx

@@ -1,9 +1,10 @@
-opencv-python>=4.8
-numpy>=1.24
-scikit-image>=0.21
-matplotlib>=3.7
-pandas>=2.0
-Pillow>=10.0
-streamlit>=1.50
-pytesseract>=0.3.10
-rapidfuzz>=3.0
+# Versi dikunci sesuai lingkungan pengujian (Python 3.11).
+opencv-python==5.0.0.93
+numpy==2.4.6
+scikit-image==0.26.0
+matplotlib==3.11.0
+pandas==3.0.3
+Pillow==13.0.0
+streamlit==1.66.1
+pytesseract==0.3.13
+rapidfuzz==3.14.5

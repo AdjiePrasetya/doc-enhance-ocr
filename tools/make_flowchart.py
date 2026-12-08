@@ -26,9 +26,9 @@ GAP = 1.4
 # (jenis, judul, keterangan)  jenis: term = mulai/selesai, data = input/output, proc = proses
 MAIN = [
     ("term", "Mulai", ""),
-    ("data", "Citra input", "foto dokumen dari HP"),
-    ("proc", "1. Konversi grayscale", "BGR → keabuan"),
-    ("proc", "2. Koreksi pencahayaan", "closing morfologi + median blur, citra ÷ latar"),
+    ("data", "Citra input", "foto dokumen"),
+    ("proc", "1. Konversi grayscale", "sisi terpanjang ≤ 2000 px, BGR → keabuan"),
+    ("proc", "2. Koreksi pencahayaan", "closing + median, citra ÷ latar"),
     ("proc", "3. Reduksi noise", "bilateral filter"),
     ("proc", "4. Peningkatan kontras", "CLAHE"),
     ("proc", "5. Penajaman", "unsharp masking"),
@@ -104,7 +104,7 @@ def main():
     # Ground truth masuk ke perhitungan metrik
     y_m = ys[IDX_METRIC]
     gx = SIDE_X + 0.8
-    draw_node(ax, "data", "Ground truth", "teks diketik manual", gx, y_m - 1.0, w=2.6)
+    draw_node(ax, "data", "Ground truth", "teks asli dokumen", gx, y_m - 1.0, w=2.6)
     ax.plot([gx, gx], [y_m - 1.0 + H / 2, y_m], color=INK2, lw=1.2)
     arrow(ax, gx, y_m, CX + W / 2, y_m)
 

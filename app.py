@@ -57,6 +57,9 @@ with st.sidebar:
 
     st.header("Parameter")
     d = Params()
+    with st.expander("Ukuran citra kerja"):
+        work_max_side = st.slider("Sisi terpanjang maksimum (piksel)", 0, 4000, d.work_max_side, 100,
+                                  help="Citra yang lebih besar diperkecil dulu agar ukuran kernel sesuai. 0 = tidak diubah.")
     with st.expander("2. Koreksi pencahayaan"):
         illum_kernel = st.slider("Kernel closing", 5, 101, d.illum_kernel, 2,
                                  help="Harus lebih besar dari tebal goresan huruf.")
@@ -92,9 +95,10 @@ with st.sidebar:
             gaussian_block = st.slider("Ukuran blok", 11, 151, d.gaussian_block, 2)
             gaussian_c = st.slider("Konstanta C", 0.0, 30.0, d.gaussian_c, 1.0)
     with st.expander("7. Koreksi kemiringan"):
-        deskew_max_angle = st.slider("Sudut maksimum (°)", 1.0, 20.0, d.deskew_max_angle, 1.0)
+        deskew_max_angle = st.slider("Sudut maksimum (°)", 1.0, 90.0, d.deskew_max_angle, 1.0)
 
     params = Params(
+        work_max_side=work_max_side,
         illum_kernel=illum_kernel, illum_blur=illum_blur,
         denoise_method=denoise_method, bilateral_d=bilateral_d, bilateral_sigma=bilateral_sigma,
         nlm_h=nlm_h, median_ksize=median_ksize,
